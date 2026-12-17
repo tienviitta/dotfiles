@@ -1,0 +1,4 @@
+# Plugins and caches are never stored here
+tmux/.config/tmux/plugins/
+*.zwc
+.DS_Store

@@ -1,0 +1,17 @@
+# Ghostty config. Docs: https://ghostty.org/docs/config
+# List themes: ghostty +list-themes    Reload: ctrl+shift+,
+
+theme = TokyoNight Night
+font-family = "Hack Nerd Font"
+font-size = 12
+
+window-padding-x = 10
+window-padding-y = 5
+window-padding-balance = true
+background-opacity = 0.98
+
+shell-integration = zsh
+shell-integration-features = cursor,sudo,title
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+confirm-close-surface = false

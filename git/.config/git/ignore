@@ -1,0 +1,13 @@
+# Global gitignore (XDG: ~/.config/git/ignore)
+.DS_Store
+*.swp
+*~
+.env
+.env.*
+!.env.example
+.direnv/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+node_modules/
