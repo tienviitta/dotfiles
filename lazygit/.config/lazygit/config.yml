@@ -36,3 +36,7 @@ os:
   editAtLine: 'zed {{filename}}:{{line}}'
   editAtLineAndWait: 'zed --wait {{filename}}:{{line}}'
   openDirInEditor: 'zed {{dir}}'
+  # Open files/links fully detached: a freshly started browser otherwise keeps
+  # lazygit's output pipe open and lazygit freezes until the browser exits.
+  open: 'setsid -f xdg-open {{filename}} >/dev/null 2>&1 </dev/null'
+  openLink: 'setsid -f xdg-open {{link}} >/dev/null 2>&1 </dev/null'
