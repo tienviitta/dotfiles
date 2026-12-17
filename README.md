@@ -63,6 +63,7 @@ Re-link by hand: `cd ~/dotfiles && stow --no-folding -R -t ~ zsh ghostty tmux gi
 ## Guides
 
 - [tmux](docs/tmux.md)
+- [fzf and zoxide](docs/fzf-zoxide.md)
 
 ## License
 
