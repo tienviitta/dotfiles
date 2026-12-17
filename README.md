@@ -60,6 +60,10 @@ Re-link by hand: `cd ~/dotfiles && stow --no-folding -R -t ~ zsh ghostty tmux gi
 | `rgz pattern` | ripgrep → fzf → open Zed at the line |
 | tmux prefix | `Ctrl-Space`; `hjkl` panes, `r` reload, `o` sessions, `p` floating pane, `I` install plugins |
 
+## Guides
+
+- [tmux](docs/tmux.md)
+
 ## License
 
 MIT
