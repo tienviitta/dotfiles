@@ -8,7 +8,7 @@ Inspired by [CodeOpsHQ/dotfiles](https://github.com/CodeOpsHQ/dotfiles) and its 
 
 ```bash
 git clone git@github.com:tienviitta/dotfiles.git ~/dotfiles
-~/dotfiles/bootstrap.sh          # --no-update to skip apt/snap upgrade, --yes for no questions
+~/dotfiles/bootstrap.sh          # --no-update to skip the apt upgrade, --yes for no questions
 ```
 
 Then log out and back in, open Ghostty and run `p10k configure`. It writes a plain `~/.p10k.zsh`. Move that into the repo and re-link it:
@@ -21,7 +21,7 @@ Zed may also replace its `settings.json` symlink with a plain file when it saves
 
 What [`bootstrap.sh`](bootstrap.sh) does (it's safe to run again):
 
-1. Updates Ubuntu (`apt full-upgrade`, `snap refresh`).
+1. Updates Ubuntu with `apt full-upgrade`. Snaps aren't touched; snapd updates them in the background.
 2. Installs the tools with apt. It links `bat` and `fd` to Ubuntu's `batcat`/`fdfind`.
 3. Installs `gh` from GitHub's apt repo, since the Ubuntu archive's build is too old.
 4. Installs the Hack Nerd Font.

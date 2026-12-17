@@ -4,7 +4,7 @@
 #   git clone git@github.com:tienviitta/dotfiles.git ~/dotfiles && ~/dotfiles/bootstrap.sh
 #
 # What it does, in order (safe to run again; it skips what's already done):
-#   1. updates Ubuntu (apt full-upgrade + snap refresh)
+#   1. updates Ubuntu (apt full-upgrade; snaps update themselves in the background)
 #   2. installs zsh ghostty fzf zoxide bat fd ripgrep tmux git lazygit podman stow
 #   3. replaces the archive's old gh with GitHub's own apt repo
 #   4. installs the Hack Nerd Font
@@ -74,7 +74,7 @@ if ((DO_UPDATE)); then
   quiet sudo apt-get update
   sudo apt-get full-upgrade -y
   sudo apt-get autoremove -y >/dev/null
-  if have snap; then sudo snap refresh || warn "snap refresh reported a problem (a running snap may block its refresh)"; fi
+  # snaps (Firefox, App Center…) are not refreshed here: snapd updates them in the background
 fi
 
 # ---------------------------------------------------------------- 2. packages
