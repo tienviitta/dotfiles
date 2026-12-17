@@ -81,7 +81,7 @@ fi
 step "Installing packages"
 quiet sudo apt-get update
 quiet sudo apt-get install -y zsh ghostty fzf zoxide bat fd-find ripgrep tmux git lazygit podman stow \
-  curl wget unzip ca-certificates fontconfig
+  curl wget unzip ca-certificates fontconfig wl-clipboard
 info "zsh ghostty fzf zoxide bat fd ripgrep tmux git lazygit podman stow"
 
 # Ubuntu names these batcat and fdfind; give them their usual names
