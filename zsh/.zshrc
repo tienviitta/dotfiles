@@ -121,6 +121,7 @@ zstyle ':fzf-tab:*' switch-group '<' '>'
 # The first init skips its hook so folders aren't counted twice.
 #######################################################
 if (( $+commands[zoxide] )); then
+  [[ -n $CLAUDECODE ]] && export _ZO_DOCTOR=0   # Claude Code's shell snapshot drops hooks; skip the false warning
   eval "$(zoxide init zsh --hook none)"
   eval "$(zoxide init --cmd cd zsh)"
 fi
