@@ -37,15 +37,31 @@ The Tokyo Night status bar appears at the **top**, showing the session name and 
 - `tmux attach -t myproj`, or just `tmux a`, brings you back exactly where you left off.
 - `tmux ls` lists your sessions.
 
-### 5. Switch between sessions
+### 5. Stop tmux: detach or kill
+
+There are two kinds of "stop":
+
+**Just leave it (detach):** prefix `d`. You're back in the normal shell, and the session keeps running in the background. `tmux a` takes you back to it.
+
+**End it for good (kill):** any one of these works.
+
+- From inside tmux, type `exit` (or press `Ctrl-D`) in every pane. When the last one closes, the session ends.
+- From inside or outside tmux: `tmux kill-session -t myproj`.
+- To end all sessions at once: `tmux kill-server`.
+
+Check with `tmux ls`. It prints "no server running" when nothing is left.
+
+Killing a session also stops whatever is running in it, such as a build. Detach instead if you want something to keep running.
+
+### 6. Switch between sessions
 
 prefix `o` opens [tmux-sessionx](https://github.com/omerxx/tmux-sessionx), a fuzzy picker of your sessions and zoxide folders. Type part of a name and press Enter to switch, or to create a session there.
 
-### 6. Floating scratch terminal
+### 7. Floating scratch terminal
 
 prefix `p` toggles a floating pane ([tmux-floax](https://github.com/omerxx/tmux-floax)) over everything, for quick commands.
 
-### 7. Scroll and copy
+### 8. Scroll and copy
 
 - Scroll with the mouse wheel.
 - With the keyboard, prefix `[` enters copy mode. Move with arrow keys or `hjkl`, `v` starts a selection, `Ctrl-V` switches to a rectangle selection, `y` copies to the desktop clipboard, and `q` leaves copy mode.
@@ -62,6 +78,7 @@ prefix `p` toggles a floating pane ([tmux-floax](https://github.com/omerxx/tmux-
 | new / next / previous window | prefix `c` / `Shift-→` / `Shift-←` |
 | rename window | prefix `,` |
 | detach / reattach | prefix `d` / `tmux a` |
+| kill a session / all sessions | `tmux kill-session -t name` / `tmux kill-server` |
 | list sessions | `tmux ls` |
 | session picker | prefix `o` |
 | floating pane | prefix `p` |
