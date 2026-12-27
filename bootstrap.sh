@@ -14,6 +14,7 @@
 #      zsh-syntax-highlighting, fzf-tab; and TPM + the tmux plugins
 #   7. sets up SSH commit signing and registers the key on GitHub (asks first)
 #   8. makes zsh your login shell; optionally Ghostty your default terminal
+#   9. installs the udev rule that lets a Bluetooth mouse/keyboard wake the PC
 #
 # Options: --no-update (skip step 1)   --yes (accept defaults, no questions)
 set -euo pipefail
@@ -27,7 +28,7 @@ while (($#)); do
   case $1 in
     --no-update) DO_UPDATE=0 ;;
     --yes|-y)    ASSUME_YES=1 ;;
-    -h|--help)   sed -n '2,17p' "$0"; exit 0 ;;
+    -h|--help)   sed -n '2,19p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 1 ;;
   esac
   shift
@@ -229,6 +230,18 @@ if podman info >/dev/null 2>&1; then
   info "rootless podman OK ($(podman --version))"
 else
   warn "podman info failed; check /etc/subuid and /etc/subgid have a line for $USER"
+fi
+
+# ---------------------------------------------------------------- 9. udev rule
+# Copied, not stowed: it belongs to root. It only matches the um790's Bluetooth adapter.
+step "Wake from suspend with Bluetooth mouse/keyboard"
+rule=etc/udev/rules.d/90-bluetooth-wakeup.rules
+if cmp -s "$DOTFILES_DIR/system/$rule" "/$rule"; then
+  info "already installed"
+else
+  sudo install -D -m 644 "$DOTFILES_DIR/system/$rule" "/$rule"
+  sudo udevadm control --reload
+  info "installed (takes effect after a reboot)"
 fi
 
 printf '\n%s✓ done%s\n' "$green$bold" "$reset"

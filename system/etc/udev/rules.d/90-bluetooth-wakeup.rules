@@ -1,0 +1,2 @@
+# Let the built-in MediaTek Bluetooth adapter wake the PC from suspend (BT mouse/keyboard)
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0e8d", ATTR{idProduct}=="c616", TEST=="power/wakeup", ATTR{power/wakeup}="enabled"

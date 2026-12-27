@@ -29,6 +29,7 @@ What [`bootstrap.sh`](bootstrap.sh) does (it's safe to run again):
 6. Installs Oh My Zsh, Powerlevel10k, zsh-autosuggestions, zsh-syntax-highlighting, fzf-tab, and TPM with the tmux plugins.
 7. Turns on SSH commit signing and uploads the key to GitHub as a signing key, so commits show **Verified**.
 8. Makes zsh the login shell and, if you agree, Ghostty the default terminal. Then it checks rootless podman.
+9. Installs a udev rule that lets a Bluetooth mouse or keyboard wake the PC from suspend. It only matches my um790's MediaTek adapter (`0e8d:c616`) and does nothing on other machines.
 
 ## Layout
 
@@ -42,6 +43,8 @@ One [GNU Stow](https://www.gnu.org/software/stow/) package per tool. Links are m
 | `git`     | `~/.config/git/config`, `~/.config/git/ignore` |
 | `lazygit` | `~/.config/lazygit/config.yml`                 |
 | `zed`     | `~/.config/zed/settings.json`                  |
+
+`system/` is not a Stow package. It holds root-owned files that `bootstrap.sh` copies to the same path under `/`.
 
 Re-link by hand: `cd ~/dotfiles && stow --no-folding -R -t ~ zsh ghostty tmux git lazygit zed`
 
