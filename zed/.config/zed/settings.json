@@ -7,6 +7,15 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "minimap": {
+    "show": "auto"
+  },
+  "markdown_preview": {
+    "font_size": 16.0,
+    "font_family": "Hack Nerd Font"
+  },
+  "ui_font_family": "Hack Nerd Font",
+  "buffer_font_family": "Hack Nerd Font",
   "project_panel": {
     "dock": "left"
   },
