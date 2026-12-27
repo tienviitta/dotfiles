@@ -21,6 +21,10 @@ alias grep='grep --color=auto'
 alias iplocal='ip -br -c a'
 alias ipexternal='curl -s ifconfig.me && echo'
 
+# Allow / block suspend (doesn't sleep by itself; for that: systemctl suspend)
+alias sleep-on='sudo systemctl unmask sleep.target suspend.target'
+alias sleep-off='sudo systemctl mask sleep.target suspend.target'
+
 # Create a folder and cd into it
 mkdirg() { mkdir -p -- "$1" && cd -- "$1"; }
 
